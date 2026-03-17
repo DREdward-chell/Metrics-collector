@@ -1,0 +1,15 @@
+services:
+  api:
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512MB
+
+  postgres-api:
+    volumes:
+      - postgres_api_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_api_data:

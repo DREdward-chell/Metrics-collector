@@ -1,0 +1,21 @@
+#docker-compose.dev.yml
+services:
+  api:
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/api/app:/app/app
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+
+  postgres-api:
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_api_dev_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_api_dev_data:
